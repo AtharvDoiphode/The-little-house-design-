@@ -1,26 +1,39 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-cream: #F5F2EB;
+  --bg-ivory: #EDE8DC;
+  --brand-forest: #23462E;
+  --brand-sage: #5E7C60;
+  --brand-caramel: #9C6B3B;
+  --text-ink: #1C2B21;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--bg-cream);
+  --color-ivory: var(--bg-ivory);
+  --color-forest: var(--brand-forest);
+  --color-sage: var(--brand-sage);
+  --color-caramel: var(--brand-caramel);
+  --color-ink: var(--text-ink);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-poster: var(--font-poster), var(--font-jakarta), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--brand-forest);
+  color: var(--bg-cream);
 }
